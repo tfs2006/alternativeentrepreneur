@@ -423,7 +423,7 @@
           h3s:['Step 1: [Action]','Step 2: [Action]','Step 3: [Action]','Step 4: [Action]','Step 5: [Action]'],
           isCTA: hasProds ? `[AFFILIATE CTA: Introduce ${p1} as the recommended tool for step 2 or 3]` : null },
         { h2:`Tips for Better Results`, note:'3—5 actionable tips beyond the basic steps. This differentiates from generic guides.', wc: sectionWc(wcount, 0.12) },
-        { h2:`Troubleshooting Common Problems`, note:'Address the top 3 issues people run into. Format as: Problem ? Cause ? Fix.', wc: sectionWc(wcount, 0.15) },
+        { h2:`Troubleshooting Common Problems`, note:'Address the top 3 issues people run into. Format as: Problem → Cause → Fix.', wc: sectionWc(wcount, 0.15) },
         { h2:`Frequently Asked Questions`, note:'4—5 PAA questions. Short, direct answers.', wc: sectionWc(wcount, 0.10),
           h3s:['Q: [Question 1]?','Q: [Question 2]?','Q: [Question 3]?','Q: [Question 4]?'] },
         { h2:`Next Steps`, note:'Where should the reader go after completing this? Link to related content or a deeper guide.', wc: sectionWc(wcount, 0.11) },
@@ -602,7 +602,7 @@ Date           : ${new Date().toLocaleDateString('en-US', { month:'long', day:'n
     /* 2. Titles */
     let titlesText = `TITLE OPTIONS (choose one & customise)
 ${'-'.repeat(50)}
-? ${titles[0]}  ? RECOMMENDED
+→ ${titles[0]}  — RECOMMENDED
   ${titles[1]}
   ${titles[2]}
 
@@ -616,7 +616,7 @@ Option B: Looking for the best ${kwLower}? I've tested every major option so you
     /* 3. Outline */
     let outlineText = `FULL ARTICLE OUTLINE
 ${'-'.repeat(50)}
-[FTC DISCLOSURE] ? Required — place at top of article body
+[FTC DISCLOSURE] — Required — place at top of article body
 
 `;
     outline.forEach(s => {
@@ -627,7 +627,7 @@ ${'-'.repeat(50)}
       if (s.h3s) {
         s.h3s.forEach(h3 => outlineText += `     H3: ${h3}\n`);
       }
-      if (s.isCTA) outlineText += `     ? ${s.isCTA}\n`;
+      if (s.isCTA) outlineText += `     → ${s.isCTA}\n`;
       outlineText += '\n';
     });
     briefSections.push({ title:'ARTICLE OUTLINE', text: outlineText.trimEnd() });
@@ -704,7 +704,7 @@ WRITING INSTRUCTIONS:
 - Include a table of contents with anchor links.
 - Use callout boxes (tip/warning) at least twice.
 ${type === 'comparison' || type === 'listicle' ? '- Include at least one comparison or pricing table.' : ''}
-- End each affiliate product mention with a [CTA PLACEHOLDER ? affiliate link] marker.
+- End each affiliate product mention with a [CTA PLACEHOLDER → affiliate link] marker.
 - After generating, list 5 facts in the article I should personally verify before publishing.
 
 Write the complete article. Do not truncate or skip any section.`;
